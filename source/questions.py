@@ -276,7 +276,7 @@ Q = [
  "初步通知要在开始提供人工或材料后 20 天内送达。如果送晚了，只能覆盖送达前 20 天及之后提供的部分。"),
 
 ("seg",
- "El dueño de la obra NO registró un notificación de finalización (notice of completion). ¿Hasta cuándo puede un subcontratista registrar su gravamen de constructor?",
+ "El dueño de la obra NO registró una notificación de finalización (notice of completion). ¿Hasta cuándo puede un subcontratista registrar su gravamen de constructor?",
  ["30 días después de terminar la obra", "60 días después de terminar la obra", "90 días después de terminar la obra", "1 año después de terminar la obra"], 2,
  "Si no se registra una notificación de finalización ni de cese, el plazo es de 90 días después de terminada la obra. Si el dueño sí registra la notificación, el plazo se acorta: 60 días para el contratista directo y 30 días para los demás.",
  "Civil Code §§8412, 8414",
