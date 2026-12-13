@@ -1,0 +1,44 @@
+(function(){
+if(!document.getElementById('quiz'))return;
+var KEY='cslb-ley-v1',st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var cards=[].slice.call(document.querySelectorAll('.card')),total=cards.length;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function paint(c,pick){
+ var a=+c.dataset.a,b=c.querySelectorAll('.opt');
+ c.classList.add('done');b[a].classList.add('ok');
+ if(pick!==a)b[pick].classList.add('no');
+ c.querySelector('details').open=true;
+}
+function upd(){
+ var k=Object.keys(st).filter(function(id){return document.getElementById(id)}),ok=0;
+ k.forEach(function(id){var c=document.getElementById(id);if(c&&+c.dataset.a===st[id])ok++});
+ document.getElementById('sc').textContent='Respondidas: '+k.length+'/'+total+' · Correctas: '+ok;
+ document.getElementById('pg').style.width=(k.length/total*100)+'%';
+}
+cards.forEach(function(c){
+ if(st[c.id]!==undefined)paint(c,st[c.id]);
+ c.querySelectorAll('.opt').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   if(c.classList.contains('done'))return;
+   st[c.id]=+btn.dataset.i;save();paint(c,st[c.id]);upd();
+  });
+ });
+});
+upd();
+document.getElementById('chips').addEventListener('click',function(e){
+ var b=e.target.closest('.chip');if(!b)return;
+ [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+ var f=b.dataset.f;
+ cards.forEach(function(c){
+  var show=f==='all'||c.dataset.sec===f||(f==='wrong'&&st[c.id]!==undefined&&st[c.id]!==+c.dataset.a);
+  c.classList.toggle('hide',!show);
+ });
+});
+document.getElementById('reset').addEventListener('click',function(){
+ st={};save();
+ cards.forEach(function(c){c.classList.remove('done');c.querySelector('details').open=false;
+  c.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','no')})});
+ upd();window.scrollTo(0,0);
+});
+})();
