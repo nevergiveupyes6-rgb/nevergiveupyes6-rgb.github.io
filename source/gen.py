@@ -21,7 +21,7 @@ esc = html.escape
 TITLE = "Examen CSLB en español: 50 preguntas de práctica de Ley y Negocios (gratis)"
 DESC = ("Practica gratis para el examen de Ley y Negocios de la CSLB en español: 50 preguntas "
         "con respuestas, explicación y la ley citada. Prepárate para tu licencia de contratista en California.")
-UPDATED = "2026-12-08"
+UPDATED = "2026-12-13"
 
 # ---------- JSON-LD ----------
 quiz = {
@@ -29,6 +29,7 @@ quiz = {
     "@type": "Quiz",
     "name": "Preguntas de práctica: examen de Ley y Negocios de la CSLB en español",
     "description": DESC,
+    "url": "https://nevergiveupyes6-rgb.github.io/",
     "inLanguage": "es",
     "educationalLevel": "Licencia de contratista de California",
     "about": {"@type": "Thing", "name": "Examen de Ley y Negocios (Law and Business) de la CSLB"},
@@ -52,6 +53,7 @@ webpage = {
     "description": DESC,
     "inLanguage": "es",
     "dateModified": UPDATED,
+    "url": "https://nevergiveupyes6-rgb.github.io/",
     "keywords": "examen CSLB en español, examen de ley y negocios CSLB, licencia de contratista California examen, examen contratista general clase B práctica",
 }
 
@@ -86,6 +88,8 @@ page = f'''<!DOCTYPE html>
 <title>{esc(TITLE)}</title>
 <meta name="description" content="{esc(DESC)}">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nevergiveupyes6-rgb.github.io/">
+<meta property="og:url" content="https://nevergiveupyes6-rgb.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_US">
 <meta property="og:title" content="{esc(TITLE)}">
