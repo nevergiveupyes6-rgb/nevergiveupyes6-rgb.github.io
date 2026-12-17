@@ -1,0 +1,44 @@
+(function(){
+var L='ABCD',go=document.getElementById('simgo'),box=document.getElementById('sim'),res=document.getElementById('simres'),
+bar=document.getElementById('simbar'),sc=document.getElementById('simsc'),tm=document.getElementById('simt'),pg=document.getElementById('simpg'),
+pick=[],ans={},t0=0,tid=0;
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function tick(){tm.textContent=fmt(Math.floor((Date.now()-t0)/1000))}
+function upd(){var n=Object.keys(ans).length;sc.textContent='Respondidas: '+n+'/'+pick.length;pg.style.width=(n/pick.length*100)+'%'}
+function start(){
+ var idx=QS.map(function(_,i){return i});
+ for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+ pick=idx.slice(0,Math.min(N,idx.length));ans={};res.innerHTML='';
+ box.innerHTML=pick.map(function(qi,k){var q=QS[qi];
+  return '<article class="card" id="s'+k+'"><p class="meta">Pregunta '+(k+1)+' de '+pick.length+'</p><h3 class="q">'+e(q.q)+'</h3><ol class="opts">'+
+  q.o.map(function(o,j){return '<li><button type="button" class="opt" data-i="'+j+'"><b>'+L[j]+'</b><span>'+e(o)+'</span></button></li>'}).join('')+'</ol></article>'}).join('')+
+  '<p style="text-align:center"><button type="button" class="cta" id="simend" style="border:0;cursor:pointer;font-size:1rem">Terminar y calificar</button></p>';
+ bar.hidden=false;go.textContent='Empezar de nuevo';t0=Date.now();clearInterval(tid);tid=setInterval(tick,1000);tick();upd();
+ box.scrollIntoView();
+}
+box.addEventListener('click',function(ev){
+ var b=ev.target.closest('.opt');
+ if(b){var c=b.closest('.card');if(c.classList.contains('done'))return;
+  [].forEach.call(c.querySelectorAll('.opt'),function(x){x.classList.toggle('sel',x===b)});
+  ans[c.id.slice(1)]=+b.dataset.i;upd();return}
+ if(ev.target.id==='simend')finish();
+});
+function finish(){
+ var n=pick.length,miss=n-Object.keys(ans).length;
+ if(miss>0&&!window.confirm('Te faltan '+miss+' preguntas sin contestar. ¿Calificar de todos modos?'))return;
+ clearInterval(tid);var ok=0,by={};
+ pick.forEach(function(qi,k){var q=QS[qi],c=document.getElementById('s'+k),b=c.querySelectorAll('.opt'),p=ans[k];
+  by[q.s]=by[q.s]||[0,0];by[q.s][1]++;
+  c.classList.add('done');b[q.a].classList.add('ok');
+  if(p===q.a){ok++;by[q.s][0]++}else if(p!==undefined)b[p].classList.add('no');
+  c.insertAdjacentHTML('beforeend','<details class="exp"'+(p===q.a?'':' open')+'><summary>Ver respuesta y explicación</summary><p><strong>Respuesta correcta: '+L[q.a]+'.</strong> '+e(q.e)+'</p><p class="ref">Base legal: '+e(q.r)+'</p></details>');
+ });
+ var end=document.getElementById('simend');if(end)end.parentNode.remove();
+ var rows=Object.keys(SN).filter(function(s){return by[s]}).map(function(s){return '<tr><td>'+e(SN[s])+'</td><td>'+by[s][0]+'/'+by[s][1]+'</td></tr>'}).join('');
+ res.innerHTML='<section class="info"><h2>Tu resultado: '+ok+' de '+n+' ('+Math.round(ok/n*100)+'%)</h2><p>Tiempo: '+tm.textContent+'. Las respuestas incorrectas tienen la explicación abierta arriba.</p><table><tr><th>Área</th><th>Correctas</th></tr>'+rows+'</table><p>Este puntaje es solo de práctica y no equivale al puntaje oficial de la CSLB.</p><p><button type="button" class="cta" id="simagain" style="border:0;cursor:pointer;font-size:1rem">Otro simulacro</button></p></section>';
+ document.getElementById('simagain').onclick=start;
+ res.scrollIntoView();
+}
+go.addEventListener('click',start);
+})();

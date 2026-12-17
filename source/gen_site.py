@@ -5,7 +5,7 @@ from content import SECTION_PAGES, GUIDE
 
 OUT, REVIEW = sys.argv[1], sys.argv[2]
 BASE = "https://nevergiveupyes6-rgb.github.io/"
-UPDATED = "2026-12-13"
+UPDATED = "2026-12-17"
 SITE = "Práctica CSLB en Español"
 LET = "ABCD"
 esc = html.escape
@@ -28,7 +28,7 @@ for n, (sec, q, o, a, e, ref, qz, oz, ez) in enumerate(Q, 1):
 
 ORDER = list(SECTIONS.keys())
 
-def page(path, title, desc, h1, sub, body, jsonld, crumbs, quiz=False):
+def page(path, title, desc, h1, sub, body, jsonld, crumbs, quiz=False, extra_js=""):
     url = BASE + path
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in jsonld)
     crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -71,7 +71,7 @@ def page(path, title, desc, h1, sub, body, jsonld, crumbs, quiz=False):
 <p><a href="/">Inicio</a> · <a href="/{GUIDE["slug"]}/">Cómo tomar el examen en español</a></p>
 <p>Fuentes oficiales: <a href="https://cslb.ca.gov/contractors/applicants/Examination_Study_Guides/" rel="nofollow">Guías de estudio de la CSLB</a> · <a href="https://www.cslb.ca.gov/Resources/GuidesAndPublications/2025/2025_CSLB_Law_Book.pdf" rel="nofollow">Ley de Licencias de Contratistas 2025</a></p>
 </footer>
-{"<script>" + JS + "</script>" if quiz else ""}
+{"<script>" + JS + "</script>" if quiz else ""}{"<script>" + extra_js + "</script>" if extra_js else ""}
 </body>
 </html>
 '''
@@ -141,6 +141,29 @@ files[gp] = page(gp, GUIDE["title"], GUIDE["desc"], GUIDE["h1"], "Requisitos, so
                  f'<section class="info">{GUIDE["body"]}<p><a class="cta" href="/">Practicar las preguntas por área</a></p></section>',
                  [art], [("Inicio", ""), (GUIDE["h1"], gp)])
 
+# ---- mock exam ----
+SIM = "simulacro-examen-cslb-ley-y-negocios"
+SIM_N = 40
+sim_data = [{"s": it["sec"], "q": it["q"], "o": it["o"], "a": it["a"], "e": it["e"], "r": it["ref"]} for it in items]
+sec_names = {k: SECTIONS[k][0] for k in ORDER}
+SIM_JS = "var QS=" + json.dumps(sim_data, ensure_ascii=False).replace("</", "<\\/") + ",SN=" + json.dumps(sec_names, ensure_ascii=False) + ",N=" + str(SIM_N) + ";" + open(os.path.join(HERE, "tpl_sim.txt")).read()
+sim_body = f'''<section class="intro">
+<p>Este <strong>simulacro del examen de Ley y Negocios de la CSLB en español</strong> toma {SIM_N} preguntas al azar de nuestro banco de {len(items)} preguntas, de las 7 áreas del examen. A diferencia de las páginas de práctica, aquí no ves la respuesta hasta el final: contestas todo, tocas «Terminar y calificar» y ves tu puntaje, tu resultado por área y la explicación de cada pregunta.</p>
+<ul class="keys"><li>{SIM_N} preguntas de opción múltiple, una sola respuesta correcta.</li><li>El reloj solo mide cuánto tardas; no se cierra el examen.</li><li>Cada vez que empiezas, salen otras preguntas en otro orden.</li><li>El puntaje es solo de práctica. No equivale al puntaje oficial de la CSLB.</li></ul>
+<p><button type="button" class="cta" id="simgo" style="border:0;cursor:pointer;font-size:1rem">Empezar simulacro</button></p>
+</section>
+<div class="bar" id="simbar" hidden><div class="score"><span id="simsc">Respondidas: 0/{SIM_N}</span><span id="simt">00:00</span></div><div class="prog"><i id="simpg"></i></div></div>
+<section id="sim"></section>
+<div id="simres"></div>
+<section class="info"><h2>Después del simulacro</h2><p>Repasa el área donde sacaste menos: </p><ul>{"".join(f'<li><a href="/{SECTION_PAGES[k]["slug"]}/">{esc(SECTIONS[k][0])}</a> ({pct[k]}% del examen)</li>' for k in ORDER)}</ul><p>¿Aún no te inscribes? Lee <a href="/{GUIDE["slug"]}/">cómo tomar el examen de la CSLB en español</a>.</p></section>'''
+sim_desc = f"Simulacro gratis del examen de Ley y Negocios de la CSLB en español: {SIM_N} preguntas al azar con reloj, calificación por área y explicación de cada respuesta."
+files[SIM + "/"] = page(SIM + "/", f"Simulacro examen CSLB en español: {SIM_N} preguntas de Ley y Negocios con tiempo",
+                        sim_desc, "Simulacro del examen de Ley y Negocios CSLB",
+                        f"{SIM_N} preguntas al azar · con reloj · calificación al final · gratis",
+                        sim_body, [{"@context": "https://schema.org", "@type": "WebPage", "name": "Simulacro del examen de Ley y Negocios CSLB en español",
+                                    "description": sim_desc, "url": BASE + SIM + "/", "inLanguage": "es", "dateModified": UPDATED}],
+                        [("Inicio", ""), ("Simulacro de examen", SIM + "/")], extra_js=SIM_JS)
+
 # ---- hub ----
 hub_links = "".join(
     f'<a href="/{SECTION_PAGES[k]["slug"]}/"><b>{esc(SECTIONS[k][0])}</b><span>{sum(1 for it in items if it["sec"]==k)} preguntas · aprox. {pct[k]}% del examen</span></a>'
@@ -150,7 +173,8 @@ hub_body = f'''<section class="intro">
 <p>Casi todos los solicitantes deben aprobar Ley y Negocios además del examen de su oficio, por eso también te sirve si te preparas para el <strong>examen de contratista general Clase B</strong>.</p>
 </section>
 <h2>Practica por área del examen</h2>
-<nav class="hub">{hub_links}
+<nav class="hub"><a href="/{SIM}/" style="border-color:#0f4c81;background:#eef4fb"><b>Simulacro de examen: 40 preguntas con tiempo</b><span>Preguntas al azar de todas las áreas · calificación al final</span></a>
+{hub_links}
 <a href="/{GUIDE["slug"]}/"><b>Cómo tomar el examen de la CSLB en español</b><span>Requisitos, solicitud, PSI y qué hacer después de aprobar</span></a>
 </nav>
 <section class="info">
@@ -168,8 +192,8 @@ site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "
 wp_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Examen CSLB en español: preguntas de práctica de Ley y Negocios",
          "url": BASE, "inLanguage": "es", "dateModified": UPDATED,
          "keywords": "examen CSLB en español, examen de ley y negocios CSLB, licencia de contratista California examen, examen contratista general clase B práctica"}
-files[""] = page("", "Examen CSLB en español: 50 preguntas de práctica de Ley y Negocios (gratis)",
-                 "Practica gratis para el examen de Ley y Negocios de la CSLB en español: 50 preguntas por área, con respuesta, explicación y ley citada. Prepárate para tu licencia de contratista en California.",
+files[""] = page("", f"Examen CSLB en español: {len(items)} preguntas de práctica de Ley y Negocios (gratis)",
+                 f"Practica gratis para el examen de Ley y Negocios de la CSLB en español: {len(items)} preguntas por área y un simulacro con tiempo, con respuesta, explicación y ley citada. Prepárate para tu licencia de contratista en California.",
                  "Examen CSLB en español: preguntas de práctica de Ley y Negocios",
                  f"{len(items)} preguntas gratis por área, con explicación y ley citada · Sin registro · Actualizado: {UPDATED}",
                  hub_body, [site_ld, wp_ld], [("Inicio", "")])
@@ -189,6 +213,7 @@ md += ["## 首页 /", "", "导航页：考试简介、7 个考区链接（附题
 for k in ORDER:
     sp = SECTION_PAGES[k]
     md += [f"## {SECTIONS[k][1]} /{sp['slug']}/", "", sp["zh"], ""]
+md += [f"## 模拟考试 /{SIM}/", "", f"从 {len(items)} 题里随机抽 {SIM_N} 题，计时，做完统一评分，显示总分、各考区得分和每题解析。注明分数仅供练习，不等于官方分数。", ""]
 md += [f"## 报名指南 /{GUIDE['slug']}/", "", GUIDE["zh"], ""]
 open(REVIEW, "w").write("\n".join(md))
 print(len(files), "pages")
