@@ -168,26 +168,51 @@ files[SIM + "/"] = page(SIM + "/", f"Simulacro examen CSLB en español: {SIM_N} 
 hub_links = "".join(
     f'<a href="/{SECTION_PAGES[k]["slug"]}/"><b>{esc(SECTIONS[k][0])}</b><span>{sum(1 for it in items if it["sec"]==k)} preguntas · aprox. {pct[k]}% del examen</span></a>'
     for k in ORDER)
-hub_body = f'''<section class="intro">
+# daily sample: first question of each area
+daily = [next(it for it in items if it["sec"] == k) for k in ORDER]
+daily_js = "var DQ=" + json.dumps([{"q": it["q"], "o": it["o"], "a": it["a"], "e": it["e"], "r": it["ref"], "s": SECTIONS[it["sec"]][0], "u": SECTION_PAGES[it["sec"]]["slug"]} for it in daily], ensure_ascii=False).replace("</", "<\\/") + ";" + open(os.path.join(HERE, "tpl_daily.txt")).read()
+faq = [
+ ("¿Puedo tomar el examen de la CSLB en español?", "Sí. La CSLB ofrece en español el examen de Ley y Negocios y varios exámenes de oficio. Lo pides en tu solicitud y lo programas con PSI."),
+ ("¿Cuántas preguntas tiene el examen de Ley y Negocios?", "Es de opción múltiple, con cuatro opciones y una sola respuesta correcta. El número exacto de preguntas y el tiempo vienen en el aviso de examen que te manda la CSLB; revísalo antes de tu cita."),
+ ("¿Estas preguntas son las del examen real?", "No. Son preguntas originales escritas a partir de la guía de estudio y la Ley de Licencias de Contratistas. Sirven para practicar los mismos temas."),
+ ("¿Tengo que registrarme o pagar?", "No. Todo es gratis y no pide cuenta. Tu progreso se guarda en tu teléfono."),
+ ("¿Qué pasa si repruebo?", "Debes esperar 21 días para volver a intentarlo, y tienes 18 meses desde la aprobación de tu solicitud para aprobar los exámenes. Mira los detalles en la guía de cómo tomar el examen."),
+]
+faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+SIM_PATH = SIM
+hub_body = f'''<section class="hero">
+<a class="cta big" href="/{SIM}/">Empezar simulacro de {SIM_N} preguntas</a>
+<a class="cta big alt" href="#areas">Practicar por área</a>
+<a class="cta big alt" href="/{GUIDE["slug"]}/">Cómo inscribirme al examen</a>
+</section>
+<div class="stats"><div><b>{len(items)}</b><span>preguntas</span></div><div><b>7</b><span>áreas del examen</span></div><div><b>100%</b><span>en español</span></div><div><b>Gratis</b><span>sin registro</span></div></div>
+<section class="card" id="daily"><p class="meta">Pregunta del día · <span id="dsec"></span></p><h3 class="q" id="dq"></h3><ol class="opts" id="dopts"></ol><div id="dexp"></div></section>
+<section class="intro">
 <p>¿Vas a presentar el <strong>examen de Ley y Negocios de la CSLB</strong> (Law and Business) para tu <strong>licencia de contratista en California</strong>? La CSLB ofrece este examen en español. Aquí tienes {len(items)} preguntas de práctica gratis, organizadas por las 7 áreas del examen, cada una con su explicación y el artículo de la ley.</p>
 <p>Casi todos los solicitantes deben aprobar Ley y Negocios además del examen de su oficio, por eso también te sirve si te preparas para el <strong>examen de contratista general Clase B</strong>.</p>
 </section>
-<h2>Practica por área del examen</h2>
-<nav class="hub"><a href="/{SIM}/" style="border-color:#0f4c81;background:#eef4fb"><b>Simulacro de examen: 40 preguntas con tiempo</b><span>Preguntas al azar de todas las áreas · calificación al final</span></a>
-{hub_links}
-<a href="/{GUIDE["slug"]}/"><b>Cómo tomar el examen de la CSLB en español</b><span>Requisitos, solicitud, PSI y qué hacer después de aprobar</span></a>
+<h2 id="areas">Practica por área del examen</h2>
+<nav class="hub">{hub_links}
 </nav>
+<section class="info">
+<h2>Cómo funciona</h2>
+<ol class="steps"><li><b>Elige un área.</b> Empieza por la que más pesa: contratos (21%) y empleo (20%).</li><li><b>Contesta y lee la explicación.</b> Cada respuesta trae el artículo de la ley. Tus errores se guardan en «Mis errores».</li><li><b>Haz el simulacro.</b> {SIM_N} preguntas al azar con reloj, para ver cómo vas antes del examen real.</li></ol>
+</section>
 <section class="info">
 <h2>¿Cómo es el examen de Ley y Negocios de la CSLB?</h2>
 <p>Es un examen de opción múltiple, a libro cerrado, con cuatro opciones por pregunta y una sola respuesta correcta. Se permite calculadora (la proporciona el centro de examen). No se restan puntos por adivinar, así que conviene contestar todas las preguntas. Según la guía de estudio de la CSLB, el contenido se reparte aproximadamente así:</p>
 <table><tr><th>Área</th><th>%</th></tr>
 {"".join(f'<tr><td><a href="/{SECTION_PAGES[k]["slug"]}/">{esc(SECTIONS[k][0])}</a></td><td>{pct[k]}%</td></tr>' for k in ORDER)}
 </table>
-<h3>¿Puedo tomar el examen en español?</h3>
-<p>Sí. La CSLB ofrece en español el examen de Ley y Negocios y varios exámenes de oficio (por ejemplo B, C-8, C-27, C-33, C-36 y C-39). Lo pides en tu solicitud y lo programas con PSI. Mira la <a href="/{GUIDE["slug"]}/">guía paso a paso</a>.</p>
 <h3>¿Qué estudiar?</h3>
 <p>La guía de estudio oficial en español y la Ley de Licencias de Contratistas publicada por la CSLB. Las leyes cambian cada año; verifica siempre la versión vigente.</p>
-</section>'''
+</section>
+<section class="info">
+<h2>Preguntas frecuentes</h2>
+{"".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}
+</section>
+<p style="text-align:center;margin:20px 0"><a class="cta big" href="/{SIM}/">Hacer el simulacro ahora</a></p>'''
 site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "inLanguage": "es"}
 wp_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Examen CSLB en español: preguntas de práctica de Ley y Negocios",
          "url": BASE, "inLanguage": "es", "dateModified": UPDATED,
@@ -196,7 +221,7 @@ files[""] = page("", f"Examen CSLB en español: {len(items)} preguntas de práct
                  f"Practica gratis para el examen de Ley y Negocios de la CSLB en español: {len(items)} preguntas por área y un simulacro con tiempo, con respuesta, explicación y ley citada. Prepárate para tu licencia de contratista en California.",
                  "Examen CSLB en español: preguntas de práctica de Ley y Negocios",
                  f"{len(items)} preguntas gratis por área, con explicación y ley citada · Sin registro · Actualizado: {UPDATED}",
-                 hub_body, [site_ld, wp_ld], [("Inicio", "")])
+                 hub_body, [site_ld, wp_ld, faq_ld], [("Inicio", "")], extra_js=daily_js)
 
 for path, txt in files.items():
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)

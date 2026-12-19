@@ -1,0 +1,9 @@
+(function(){
+var L='ABCD',d=Math.floor(Date.now()/864e5),q=DQ[d%DQ.length],box=document.getElementById('dopts');
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('dsec').textContent=q.s;document.getElementById('dq').textContent=q.q;
+box.innerHTML=q.o.map(function(o,j){return '<li><button type="button" class="opt" data-i="'+j+'"><b>'+L[j]+'</b><span>'+e(o)+'</span></button></li>'}).join('');
+box.addEventListener('click',function(ev){var b=ev.target.closest('.opt');if(!b||box.dataset.done)return;box.dataset.done=1;
+ var p=+b.dataset.i,bs=box.querySelectorAll('.opt');bs[q.a].classList.add('ok');if(p!==q.a)bs[p].classList.add('no');
+ document.getElementById('dexp').innerHTML='<div class="exp"><p><strong>'+(p===q.a?'¡Correcto! ':'Respuesta correcta: '+L[q.a]+'. ')+'</strong>'+e(q.e)+'</p><p class="ref">Base legal: '+e(q.r)+'</p><p><a class="cta" href="/'+q.u+'/">Más preguntas de '+e(q.s)+'</a></p></div>';});
+})();

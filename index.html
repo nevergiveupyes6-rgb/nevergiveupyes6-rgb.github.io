@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#0f4c81">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Práctica CSLB en Español", "url": "https://nevergiveupyes6-rgb.github.io/", "inLanguage": "es"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Examen CSLB en español: preguntas de práctica de Ley y Negocios", "url": "https://nevergiveupyes6-rgb.github.io/", "inLanguage": "es", "dateModified": "2026-12-17", "keywords": "examen CSLB en español, examen de ley y negocios CSLB, licencia de contratista California examen, examen contratista general clase B práctica"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo tomar el examen de la CSLB en español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La CSLB ofrece en español el examen de Ley y Negocios y varios exámenes de oficio. Lo pides en tu solicitud y lo programas con PSI."}}, {"@type": "Question", "name": "¿Cuántas preguntas tiene el examen de Ley y Negocios?", "acceptedAnswer": {"@type": "Answer", "text": "Es de opción múltiple, con cuatro opciones y una sola respuesta correcta. El número exacto de preguntas y el tiempo vienen en el aviso de examen que te manda la CSLB; revísalo antes de tu cita."}}, {"@type": "Question", "name": "¿Estas preguntas son las del examen real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Son preguntas originales escritas a partir de la guía de estudio y la Ley de Licencias de Contratistas. Sirven para practicar los mismos temas."}}, {"@type": "Question", "name": "¿Tengo que registrarme o pagar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo es gratis y no pide cuenta. Tu progreso se guarda en tu teléfono."}}, {"@type": "Question", "name": "¿Qué pasa si repruebo?", "acceptedAnswer": {"@type": "Answer", "text": "Debes esperar 21 días para volver a intentarlo, y tienes 18 meses desde la aprobación de tu solicitud para aprobar los exámenes. Mira los detalles en la guía de cómo tomar el examen."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://nevergiveupyes6-rgb.github.io/"}]}</script>
 <style>
 :root{--b:#0f4c81;--ok:#1b7f3b;--okb:#e6f4ea;--no:#b3261e;--nob:#fce8e6;--bg:#f6f7f9;--t:#1d1d1f;--m:#5f6368}
@@ -63,6 +64,17 @@ nav.crumb{font-size:.85rem;margin:8px 0;color:var(--m)}
 .cta{display:inline-block;background:var(--b);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
 header a{color:#fff}
 #sim,#simres{scroll-margin-top:72px}
+.hero{display:grid;gap:10px;margin:14px 0}
+.cta.big{display:block;text-align:center;padding:14px 16px;font-size:1.05rem}
+.cta.alt{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.stats div{background:#fff;border-radius:10px;padding:10px 4px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stats b{display:block;font-size:1.15rem;color:var(--b)}
+.stats span{font-size:.75rem;color:var(--m)}
+.steps li{margin:8px 0}
+.faq{border-bottom:1px solid #eee;padding:10px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -73,32 +85,53 @@ header a{color:#fff}
 </header>
 <main>
 
+<section class="hero">
+<a class="cta big" href="/simulacro-examen-cslb-ley-y-negocios/">Empezar simulacro de 40 preguntas</a>
+<a class="cta big alt" href="#areas">Practicar por área</a>
+<a class="cta big alt" href="/como-tomar-el-examen-cslb-en-espanol/">Cómo inscribirme al examen</a>
+</section>
+<div class="stats"><div><b>80</b><span>preguntas</span></div><div><b>7</b><span>áreas del examen</span></div><div><b>100%</b><span>en español</span></div><div><b>Gratis</b><span>sin registro</span></div></div>
+<section class="card" id="daily"><p class="meta">Pregunta del día · <span id="dsec"></span></p><h3 class="q" id="dq"></h3><ol class="opts" id="dopts"></ol><div id="dexp"></div></section>
 <section class="intro">
 <p>¿Vas a presentar el <strong>examen de Ley y Negocios de la CSLB</strong> (Law and Business) para tu <strong>licencia de contratista en California</strong>? La CSLB ofrece este examen en español. Aquí tienes 80 preguntas de práctica gratis, organizadas por las 7 áreas del examen, cada una con su explicación y el artículo de la ley.</p>
 <p>Casi todos los solicitantes deben aprobar Ley y Negocios además del examen de su oficio, por eso también te sirve si te preparas para el <strong>examen de contratista general Clase B</strong>.</p>
 </section>
-<h2>Practica por área del examen</h2>
-<nav class="hub"><a href="/simulacro-examen-cslb-ley-y-negocios/" style="border-color:#0f4c81;background:#eef4fb"><b>Simulacro de examen: 40 preguntas con tiempo</b><span>Preguntas al azar de todas las áreas · calificación al final</span></a>
-<a href="/organizacion-del-negocio-y-licencias/"><b>Organización del negocio y licencias</b><span>12 preguntas · aprox. 13% del examen</span></a><a href="/finanzas-empresariales/"><b>Finanzas empresariales</b><span>12 preguntas · aprox. 15% del examen</span></a><a href="/requisitos-de-empleo/"><b>Requisitos de empleo</b><span>15 preguntas · aprox. 20% del examen</span></a><a href="/seguros-y-gravamenes/"><b>Seguros y gravámenes</b><span>10 preguntas · aprox. 12% del examen</span></a><a href="/contratos-y-ejecucion/"><b>Requisitos y ejecución del contrato</b><span>16 preguntas · aprox. 21% del examen</span></a><a href="/obras-publicas/"><b>Obras públicas</b><span>5 preguntas · aprox. 5% del examen</span></a><a href="/seguridad-cal-osha/"><b>Seguridad</b><span>10 preguntas · aprox. 14% del examen</span></a>
-<a href="/como-tomar-el-examen-cslb-en-espanol/"><b>Cómo tomar el examen de la CSLB en español</b><span>Requisitos, solicitud, PSI y qué hacer después de aprobar</span></a>
+<h2 id="areas">Practica por área del examen</h2>
+<nav class="hub"><a href="/organizacion-del-negocio-y-licencias/"><b>Organización del negocio y licencias</b><span>12 preguntas · aprox. 13% del examen</span></a><a href="/finanzas-empresariales/"><b>Finanzas empresariales</b><span>12 preguntas · aprox. 15% del examen</span></a><a href="/requisitos-de-empleo/"><b>Requisitos de empleo</b><span>15 preguntas · aprox. 20% del examen</span></a><a href="/seguros-y-gravamenes/"><b>Seguros y gravámenes</b><span>10 preguntas · aprox. 12% del examen</span></a><a href="/contratos-y-ejecucion/"><b>Requisitos y ejecución del contrato</b><span>16 preguntas · aprox. 21% del examen</span></a><a href="/obras-publicas/"><b>Obras públicas</b><span>5 preguntas · aprox. 5% del examen</span></a><a href="/seguridad-cal-osha/"><b>Seguridad</b><span>10 preguntas · aprox. 14% del examen</span></a>
 </nav>
+<section class="info">
+<h2>Cómo funciona</h2>
+<ol class="steps"><li><b>Elige un área.</b> Empieza por la que más pesa: contratos (21%) y empleo (20%).</li><li><b>Contesta y lee la explicación.</b> Cada respuesta trae el artículo de la ley. Tus errores se guardan en «Mis errores».</li><li><b>Haz el simulacro.</b> 40 preguntas al azar con reloj, para ver cómo vas antes del examen real.</li></ol>
+</section>
 <section class="info">
 <h2>¿Cómo es el examen de Ley y Negocios de la CSLB?</h2>
 <p>Es un examen de opción múltiple, a libro cerrado, con cuatro opciones por pregunta y una sola respuesta correcta. Se permite calculadora (la proporciona el centro de examen). No se restan puntos por adivinar, así que conviene contestar todas las preguntas. Según la guía de estudio de la CSLB, el contenido se reparte aproximadamente así:</p>
 <table><tr><th>Área</th><th>%</th></tr>
 <tr><td><a href="/organizacion-del-negocio-y-licencias/">Organización del negocio y licencias</a></td><td>13%</td></tr><tr><td><a href="/finanzas-empresariales/">Finanzas empresariales</a></td><td>15%</td></tr><tr><td><a href="/requisitos-de-empleo/">Requisitos de empleo</a></td><td>20%</td></tr><tr><td><a href="/seguros-y-gravamenes/">Seguros y gravámenes</a></td><td>12%</td></tr><tr><td><a href="/contratos-y-ejecucion/">Requisitos y ejecución del contrato</a></td><td>21%</td></tr><tr><td><a href="/obras-publicas/">Obras públicas</a></td><td>5%</td></tr><tr><td><a href="/seguridad-cal-osha/">Seguridad</a></td><td>14%</td></tr>
 </table>
-<h3>¿Puedo tomar el examen en español?</h3>
-<p>Sí. La CSLB ofrece en español el examen de Ley y Negocios y varios exámenes de oficio (por ejemplo B, C-8, C-27, C-33, C-36 y C-39). Lo pides en tu solicitud y lo programas con PSI. Mira la <a href="/como-tomar-el-examen-cslb-en-espanol/">guía paso a paso</a>.</p>
 <h3>¿Qué estudiar?</h3>
 <p>La guía de estudio oficial en español y la Ley de Licencias de Contratistas publicada por la CSLB. Las leyes cambian cada año; verifica siempre la versión vigente.</p>
 </section>
+<section class="info">
+<h2>Preguntas frecuentes</h2>
+<details class="faq"><summary>¿Puedo tomar el examen de la CSLB en español?</summary><p>Sí. La CSLB ofrece en español el examen de Ley y Negocios y varios exámenes de oficio. Lo pides en tu solicitud y lo programas con PSI.</p></details><details class="faq"><summary>¿Cuántas preguntas tiene el examen de Ley y Negocios?</summary><p>Es de opción múltiple, con cuatro opciones y una sola respuesta correcta. El número exacto de preguntas y el tiempo vienen en el aviso de examen que te manda la CSLB; revísalo antes de tu cita.</p></details><details class="faq"><summary>¿Estas preguntas son las del examen real?</summary><p>No. Son preguntas originales escritas a partir de la guía de estudio y la Ley de Licencias de Contratistas. Sirven para practicar los mismos temas.</p></details><details class="faq"><summary>¿Tengo que registrarme o pagar?</summary><p>No. Todo es gratis y no pide cuenta. Tu progreso se guarda en tu teléfono.</p></details><details class="faq"><summary>¿Qué pasa si repruebo?</summary><p>Debes esperar 21 días para volver a intentarlo, y tienes 18 meses desde la aprobación de tu solicitud para aprobar los exámenes. Mira los detalles en la guía de cómo tomar el examen.</p></details>
+</section>
+<p style="text-align:center;margin:20px 0"><a class="cta big" href="/simulacro-examen-cslb-ley-y-negocios/">Hacer el simulacro ahora</a></p>
 </main>
 <footer>
 <p><strong>Aviso:</strong> Este es un sitio independiente de práctica. No está afiliado ni respaldado por la Junta Estatal de Licencias de Contratistas de California (CSLB). Las preguntas son originales y no son preguntas reales del examen. La información es educativa y no es asesoría legal; la ley y las cuotas pueden cambiar.</p>
 <p><a href="/">Inicio</a> · <a href="/como-tomar-el-examen-cslb-en-espanol/">Cómo tomar el examen en español</a></p>
 <p>Fuentes oficiales: <a href="https://cslb.ca.gov/contractors/applicants/Examination_Study_Guides/" rel="nofollow">Guías de estudio de la CSLB</a> · <a href="https://www.cslb.ca.gov/Resources/GuidesAndPublications/2025/2025_CSLB_Law_Book.pdf" rel="nofollow">Ley de Licencias de Contratistas 2025</a></p>
 </footer>
-
+<script>var DQ=[{"q": "Un solicitante de licencia de contratista debe demostrar experiencia a nivel de oficial (journeyman), capataz, supervisor o contratista. ¿Cuántos años de esa experiencia, dentro de los últimos 10 años, se requieren normalmente?", "o": ["2 años", "4 años", "6 años", "10 años"], "a": 1, "e": "Se exigen al menos 4 años completos de experiencia práctica en el oficio durante los últimos 10 años. Cierta educación o aprendizaje puede acreditarse como parte de esos 4 años, pero no sustituirlos por completo.", "r": "B&P Code §7068; 16 CCR §825", "s": "Organización del negocio y licencias", "u": "organizacion-del-negocio-y-licencias"}, {"q": "Una empresa tiene activos corrientes de $180,000 y pasivos corrientes de $120,000. ¿Cuál es su razón corriente (current ratio)?", "o": ["0.67", "1.5", "$60,000", "3.0"], "a": 1, "e": "Razón corriente = activos corrientes ÷ pasivos corrientes = 180,000 ÷ 120,000 = 1.5. Indica cuántos dólares de activos corrientes hay por cada dólar de deuda a corto plazo.", "r": "Principios de contabilidad (análisis de estados financieros)", "s": "Finanzas empresariales", "u": "finanzas-empresariales"}, {"q": "Un empleador despide a un empleado. ¿Cuándo debe pagarle todos los salarios que ya ganó?", "o": ["En el siguiente día de pago normal", "Inmediatamente, al momento del despido", "Dentro de 30 días", "Dentro de 72 horas"], "a": 1, "e": "Cuando el empleador despide al trabajador, los salarios ganados y no pagados vencen y deben pagarse de inmediato. Si se retrasa, puede deber multas por tiempo de espera (waiting time penalties, Labor Code §203).", "r": "Labor Code §201", "s": "Requisitos de empleo", "u": "requisitos-de-empleo"}, {"q": "¿Cuál de estas clasificaciones debe tener seguro de compensación de trabajadores AUNQUE no tenga empleados?", "o": ["C-10 Eléctrico", "C-27 Jardinería", "C-33 Pintura", "C-39 Techado (Roofing)"], "a": 3, "e": "La ley exige que ciertas clasificaciones tengan siempre compensación de trabajadores, tengan o no empleados: C-8 Concreto, C-20 Calefacción/Aire acondicionado, C-22 Remoción de asbesto, C-39 Techado y D-49 Servicio de árboles.", "r": "B&P Code §7125(c)", "s": "Seguros y gravámenes", "u": "seguros-y-gravamenes"}, {"q": "Un contrato de mejoras para el hogar tiene un precio de $25,000. ¿Cuál es el pago inicial (down payment) máximo que el contratista puede cobrar?", "o": ["$5,000", "$2,500", "$1,000", "$500"], "a": 2, "e": "El pago inicial no puede ser mayor de $1,000 o el 10% del precio del contrato, lo que sea MENOR. El 10% de $25,000 es $2,500, así que el máximo es $1,000.", "r": "B&P Code §7159(d)(8)", "s": "Requisitos y ejecución del contrato", "u": "contratos-y-ejecucion"}, {"q": "Para presentar una oferta o trabajar en una obra pública sujeta a salarios prevalecientes, un contratista o subcontratista debe, por lo general:", "o": ["Estar registrado con el Departamento de Relaciones Industriales (DIR)", "Ser miembro de un sindicato", "Tener al menos 5 años con licencia", "Tener una oficina en la misma ciudad de la obra"], "a": 0, "e": "Los contratistas y subcontratistas deben estar registrados con el DIR (y pagar la cuota anual) para ofertar o trabajar en obras públicas. Hay excepciones para proyectos pequeños, pero siguen sujetos a salarios prevalecientes.", "r": "Labor Code §§1725.5, 1771.1", "s": "Obras públicas", "u": "obras-publicas"}, {"q": "Todo empleador de California debe tener por escrito y aplicar un:", "o": ["Programa de Prevención de Lesiones y Enfermedades (IIPP)", "Plan de mercadeo anual", "Manual de ventas", "Plan de jubilación para empleados"], "a": 0, "e": "El IIPP es obligatorio para todos los empleadores. Debe nombrar a la persona responsable, incluir inspecciones, investigación de accidentes, corrección de peligros, capacitación y comunicación con los empleados.", "r": "8 CCR §3203; Labor Code §6401.7", "s": "Seguridad", "u": "seguridad-cal-osha"}];(function(){
+var L='ABCD',d=Math.floor(Date.now()/864e5),q=DQ[d%DQ.length],box=document.getElementById('dopts');
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('dsec').textContent=q.s;document.getElementById('dq').textContent=q.q;
+box.innerHTML=q.o.map(function(o,j){return '<li><button type="button" class="opt" data-i="'+j+'"><b>'+L[j]+'</b><span>'+e(o)+'</span></button></li>'}).join('');
+box.addEventListener('click',function(ev){var b=ev.target.closest('.opt');if(!b||box.dataset.done)return;box.dataset.done=1;
+ var p=+b.dataset.i,bs=box.querySelectorAll('.opt');bs[q.a].classList.add('ok');if(p!==q.a)bs[p].classList.add('no');
+ document.getElementById('dexp').innerHTML='<div class="exp"><p><strong>'+(p===q.a?'¡Correcto! ':'Respuesta correcta: '+L[q.a]+'. ')+'</strong>'+e(q.e)+'</p><p class="ref">Base legal: '+e(q.r)+'</p><p><a class="cta" href="/'+q.u+'/">Más preguntas de '+e(q.s)+'</a></p></div>';});
+})();
+</script>
 </body>
 </html>
