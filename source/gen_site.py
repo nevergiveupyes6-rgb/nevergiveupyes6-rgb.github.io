@@ -5,7 +5,7 @@ from content import SECTION_PAGES, GUIDE
 
 OUT, REVIEW = sys.argv[1], sys.argv[2]
 BASE = "https://nevergiveupyes6-rgb.github.io/"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-20"
 SITE = "Práctica CSLB en Español"
 LET = "ABCD"
 esc = html.escape
@@ -68,7 +68,7 @@ def page(path, title, desc, h1, sub, body, jsonld, crumbs, quiz=False, extra_js=
 </main>
 <footer>
 <p><strong>Aviso:</strong> Este es un sitio independiente de práctica. No está afiliado ni respaldado por la Junta Estatal de Licencias de Contratistas de California (CSLB). Las preguntas son originales y no son preguntas reales del examen. La información es educativa y no es asesoría legal; la ley y las cuotas pueden cambiar.</p>
-<p><a href="/">Inicio</a> · <a href="/{GUIDE["slug"]}/">Cómo tomar el examen en español</a></p>
+<p><a href="/">Ley y Negocios</a> · <a href="/examen-cslb-clase-b-en-espanol/">Clase B</a> · <a href="/{GUIDE["slug"]}/">Cómo tomar el examen en español</a></p>
 <p>Fuentes oficiales: <a href="https://cslb.ca.gov/contractors/applicants/Examination_Study_Guides/" rel="nofollow">Guías de estudio de la CSLB</a> · <a href="https://www.cslb.ca.gov/Resources/GuidesAndPublications/2025/2025_CSLB_Law_Book.pdf" rel="nofollow">Ley de Licencias de Contratistas 2025</a></p>
 </footer>
 {"<script>" + JS + "</script>" if quiz else ""}{"<script>" + extra_js + "</script>" if extra_js else ""}
@@ -164,6 +164,10 @@ files[SIM + "/"] = page(SIM + "/", f"Simulacro examen CSLB en español: {SIM_N} 
                                     "description": sim_desc, "url": BASE + SIM + "/", "inLanguage": "es", "dateModified": UPDATED}],
                         [("Inicio", ""), ("Simulacro de examen", SIM + "/")], extra_js=SIM_JS)
 
+# ---- Clase B ----
+from gen_b import build_b, SIM_B
+b_items, B_HUB = build_b(globals())
+
 # ---- hub ----
 hub_links = "".join(
     f'<a href="/{SECTION_PAGES[k]["slug"]}/"><b>{esc(SECTIONS[k][0])}</b><span>{sum(1 for it in items if it["sec"]==k)} preguntas · aprox. {pct[k]}% del examen</span></a>'
@@ -186,6 +190,7 @@ hub_body = f'''<section class="hero">
 <a class="cta big alt" href="#areas">Practicar por área</a>
 <a class="cta big alt" href="/{GUIDE["slug"]}/">Cómo inscribirme al examen</a>
 </section>
+<nav class="hub"><a href="/{B_HUB}" style="border:1.5px solid #0f4c81"><b>Nuevo: examen Clase B (Contratista General) en español</b><span>{len(b_items)} preguntas por área · simulacro con reloj</span></a></nav>
 <div class="stats"><div><b>{len(items)}</b><span>preguntas</span></div><div><b>7</b><span>áreas del examen</span></div><div><b>100%</b><span>en español</span></div><div><b>Gratis</b><span>sin registro</span></div></div>
 <section class="card" id="daily"><p class="meta">Pregunta del día · <span id="dsec"></span></p><h3 class="q" id="dq"></h3><ol class="opts" id="dopts"></ol><div id="dexp"></div></section>
 <section class="intro">
@@ -240,5 +245,20 @@ for k in ORDER:
     md += [f"## {SECTIONS[k][1]} /{sp['slug']}/", "", sp["zh"], ""]
 md += [f"## 模拟考试 /{SIM}/", "", f"从 {len(items)} 题里随机抽 {SIM_N} 题，计时，做完统一评分，显示总分、各考区得分和每题解析。注明分数仅供练习，不等于官方分数。", ""]
 md += [f"## 报名指南 /{GUIDE['slug']}/", "", GUIDE["zh"], ""]
+from content_b import SECTION_PAGES_B, HUB_B
+from questions_b import SECTIONS_B
+md += [f"## B 类专区首页 /{B_HUB}", "", HUB_B["zh"], "", f"## B 类模拟考 /{SIM_B}", "", "从 B 类题库随机抽 25 题，计时，最后评分。", ""]
+for k, sp in SECTION_PAGES_B.items():
+    md += [f"## B 类 · {SECTIONS_B[k][1]} /clase-b/{sp['slug']}/", "", sp["zh"], ""]
 open(REVIEW, "w").write("\n".join(md))
+# bilingual question file for Clase B
+L = "ABCD"
+bm = ["# B 类题库西中对照", "", "正确答案以网站上的字母为准。", ""]
+for it in b_items:
+    bm += [f"## 第 {it['n']} 题 · {SECTIONS_B[it['sec']][1]}", "", f"**西语**：{it['q']}", ""]
+    bm += [f"- {L[j]}. {o}" for j, o in enumerate(it['o'])]
+    bm += ["", f"**中文**：{it['qz']}", ""]
+    bm += [f"- {L[j]}. {o}" for j, o in enumerate(it['oz'])]
+    bm += ["", f"**答案**：{L[it['a']]}　**出处**：{it['ref']}", "", f"**解析**：{it['ez']}", ""]
+open(os.path.join(os.path.dirname(os.path.abspath(REVIEW)), "B类题库西中对照.md"), "w").write("\n".join(bm))
 print(len(files), "pages")
