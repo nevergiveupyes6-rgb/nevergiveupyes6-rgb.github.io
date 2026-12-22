@@ -69,8 +69,10 @@ def page(path, title, desc, h1, sub, body, jsonld, crumbs, quiz=False, extra_js=
 <footer>
 <p><strong>Aviso:</strong> Este es un sitio independiente de práctica. No está afiliado ni respaldado por la Junta Estatal de Licencias de Contratistas de California (CSLB). Las preguntas son originales y no son preguntas reales del examen. La información es educativa y no es asesoría legal; la ley y las cuotas pueden cambiar.</p>
 <p><a href="/">Ley y Negocios</a> · <a href="/examen-cslb-clase-b-en-espanol/">Clase B</a> · <a href="/{GUIDE["slug"]}/">Cómo tomar el examen en español</a></p>
+<p>Contamos las visitas con GoatCounter, sin cookies.</p>
 <p>Fuentes oficiales: <a href="https://cslb.ca.gov/contractors/applicants/Examination_Study_Guides/" rel="nofollow">Guías de estudio de la CSLB</a> · <a href="https://www.cslb.ca.gov/Resources/GuidesAndPublications/2025/2025_CSLB_Law_Book.pdf" rel="nofollow">Ley de Licencias de Contratistas 2025</a></p>
 </footer>
+<script data-goatcounter="https://cslbpractica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {"<script>" + JS + "</script>" if quiz else ""}{"<script>" + extra_js + "</script>" if extra_js else ""}
 </body>
 </html>
