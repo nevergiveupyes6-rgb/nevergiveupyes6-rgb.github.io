@@ -164,6 +164,30 @@ files[SIM + "/"] = page(SIM + "/", f"Simulacro examen CSLB en español: {SIM_N} 
                                     "description": sim_desc, "url": BASE + SIM + "/", "inLanguage": "es", "dateModified": UPDATED}],
                         [("Inicio", ""), ("Simulacro de examen", SIM + "/")], extra_js=SIM_JS)
 
+# ---- guide articles ----
+from content_guides import GUIDES
+guide_links = [(GUIDE["slug"], GUIDE["h1"])] + [(x["slug"], x["h1"]) for x in GUIDES]
+def guide_nav(cur):
+    return '<section class="info"><h2>Más guías</h2><ul>' + "".join(
+        f'<li><a href="/{sl}/">{esc(h)}</a></li>' for sl, h in guide_links if sl != cur) + '</ul></section>'
+for x in GUIDES:
+    p = x["slug"] + "/"
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": x["h1"], "description": x["desc"],
+              "inLanguage": "es", "dateModified": UPDATED, "url": BASE + p}
+    fq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]]}
+    body = (f'<section class="info">{x["body"]}</section>'
+            '<section class="info"><h2>Preguntas frecuentes</h2>' +
+            "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in x["faq"]) +
+            '</section><section class="info"><h2>Fuentes</h2><ul>' +
+            "".join(f'<li><a href="{u}" rel="nofollow">{esc(n)}</a></li>' for n, u in x["sources"]) +
+            '</ul></section>' + guide_nav(x["slug"]) +
+            f'<p style="text-align:center;margin:20px 0"><a class="cta big" href="/{SIM}/">Practicar con el simulacro gratis</a></p>')
+    files[p] = page(p, x["title"], x["desc"], x["h1"], x["sub"], body, [art_ld, fq_ld], [("Inicio", ""), (x["h1"], p)])
+# add guide links to the original guide page
+files[gp] = files[gp].replace('<p><a class="cta" href="/">Practicar las preguntas por área</a></p></section>',
+                              '<p><a class="cta" href="/">Practicar las preguntas por área</a></p></section>' + guide_nav(GUIDE["slug"]), 1)
+
 # ---- Clase B ----
 from gen_b import build_b, SIM_B
 b_items, B_HUB = build_b(globals())
@@ -200,6 +224,8 @@ hub_body = f'''<section class="hero">
 <h2 id="areas">Practica por área del examen</h2>
 <nav class="hub">{hub_links}
 </nav>
+<h2 id="guias">Guías para sacar tu licencia</h2>
+<nav class="hub">{"".join(f'<a href="/{sl}/"><b>{esc(h)}</b></a>' for sl, h in guide_links)}</nav>
 <section class="info">
 <h2>Cómo funciona</h2>
 <ol class="steps"><li><b>Elige un área.</b> Empieza por la que más pesa: contratos (21%) y empleo (20%).</li><li><b>Contesta y lee la explicación.</b> Cada respuesta trae el artículo de la ley. Tus errores se guardan en «Mis errores».</li><li><b>Haz el simulacro.</b> {SIM_N} preguntas al azar con reloj, para ver cómo vas antes del examen real.</li></ol>
@@ -244,6 +270,7 @@ for k in ORDER:
     sp = SECTION_PAGES[k]
     md += [f"## {SECTIONS[k][1]} /{sp['slug']}/", "", sp["zh"], ""]
 md += [f"## 模拟考试 /{SIM}/", "", f"从 {len(items)} 题里随机抽 {SIM_N} 题，计时，做完统一评分，显示总分、各考区得分和每题解析。注明分数仅供练习，不等于官方分数。", ""]
+md += [f"## 指南 /{x['slug']}/" + "\n\n" + x["zh"] + "\n" for x in GUIDES]
 md += [f"## 报名指南 /{GUIDE['slug']}/", "", GUIDE["zh"], ""]
 from content_b import SECTION_PAGES_B, HUB_B
 from questions_b import SECTIONS_B
